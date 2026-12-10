@@ -28,7 +28,7 @@ class Verification {
            });
         }
         catch (err) {
-            throw new Error(err);
+            throw new Error(err, { cause: err });
         }
 
         return response;
@@ -53,7 +53,7 @@ class Verification {
             })
         }
         catch(err) {
-            throw new Error(err);
+            throw new Error(err, { cause: err });
         }
         return response;
     }

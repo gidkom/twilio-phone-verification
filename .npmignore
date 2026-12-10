@@ -1,5 +1,5 @@
 src/
 build/
 npm-debug.log
-.babelrc
+babel.config.json
 commands.txt

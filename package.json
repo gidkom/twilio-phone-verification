@@ -1,13 +1,14 @@
 {
   "name": "twilio-phone-verification",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "twilio phone verification",
   "main": "./dist/index.js",
   "scripts": {
     "babel-node": "babel-node --",
-    "build": "./node_modules/.bin/babel src -d build",
-    "dist": "./node_modules/.bin/babel src -d dist --presets=babili",
-    "test": "./node_modules/.bin/mocha --compilers js:babel-core/register --reporter spec"
+    "build": "babel src -d build",
+    "dist": "babel src -d dist && for f in dist/*.js; do terser \"$f\" --compress --mangle -o \"$f\"; done",
+    "lint": "eslint .",
+    "test": "mocha"
   },
   "repository": {
     "type": "git",
@@ -26,22 +27,26 @@
   },
   "homepage": "https://github.com/gidkom/twilio-phone-verification#readme",
   "dependencies": {
-    "axios": "^0.21.1"
+    "axios": "^1.22.0"
   },
   "devDependencies": {
-    "babel-cli": "^6.26.0",
-    "babel-core": "^6.25.0",
-    "babel-eslint": "^7.2.3",
-    "babel-plugin-add-module-exports": "^1.0.0",
-    "babel-plugin-transform-es2015-destructuring": "^6.23.0",
-    "babel-plugin-transform-object-rest-spread": "^6.23.0",
-    "babel-preset-es2015": "^6.24.1",
-    "babel-preset-es2015-node": "^6.1.1",
-    "babili": "^0.1.3",
-    "chai": "^4.2.0",
-    "eslint": "^4.0.0",
-    "mocha": "^3.5.3",
-    "nock": "^10.0.6",
-    "power-assert": "^1.4.4"
+    "@babel/cli": "^8.1.5",
+    "@babel/core": "^8.1.5",
+    "@babel/eslint-parser": "^8.1.5",
+    "@babel/node": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/register": "^8.1.5",
+    "@eslint/js": "^10.0.1",
+    "babel-plugin-add-module-exports": "^1.0.4",
+    "chai": "^6.3.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "mocha": "^12.0.3",
+    "nock": "^15.0.7",
+    "terser": "^5.51.4"
+  },
+  "overrides": {
+    "glob": "^14.0.9",
+    "minimatch": "^11.0.12"
   }
 }
